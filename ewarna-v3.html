@@ -108,7 +108,7 @@ summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
 .dt.on{background:var(--m) !important;color:var(--w);border-color:var(--m) !important}.dt.on .num{color:var(--pl)}.dt.on .stt{background:var(--pl);color:var(--m)}
 .dt.ok{border-color:var(--p) !important;box-shadow:0 4px 12px rgba(214,63,118,.14)}.dt.ok .stt{background:var(--p);color:var(--w)}
 .dp{background:linear-gradient(135deg,#FDEAF0 0%,#EBF5F7 100%);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px;position:relative}
-.dp h3{font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dp h3{font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-bottom:4px;padding-right:34px}
 .dp p{font-size:.9rem;margin-bottom:12px}
 .dp .cta.mini{box-shadow:none}
 .dp .cl{position:absolute;top:10px;right:10px;background:var(--w);border:0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:var(--m)}
@@ -126,6 +126,7 @@ summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
 .accc{display:none;padding:0 14px 14px}.acc.open .accc{display:block}
 .cw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.chip.bad{border-style:dashed;border-color:var(--p);background:#FFF5F8}
 a.cta{text-decoration:none}
+.inpanel .np{display:none}.dp .inpanel{margin-top:4px}.dp .inpanel .navbar{margin-top:14px}
 details ul,details ol{margin:6px 0 10px 20px;font-size:.86rem}details b{font-size:.86rem}
 .kpis{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .kpi{background:var(--w);color:var(--m);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:700}
@@ -147,34 +148,34 @@ details ul,details ol{margin:6px 0 10px 20px;font-size:.86rem}details b{font-siz
     <h1>Bingung Padu Padan Warna Baju?</h1>
     <p class="sub">Cocokkan warna kulit, baju di lemarimu, dan gayamu—langsung dapat padu padan yang pas tanpa tebak-tebakan.</p>
     <div id="dash"></div>
-    <button class="cta" style="margin-top:16px" data-act="go:s1" data-ic="palette">Mulai Cek Warnaku</button>
-    <div class="quick"><button class="opt" data-act="screen:fav" data-ic="heart">Favoritku</button><button class="opt" data-act="screen:guide" data-ic="star">Free Guide</button></div>
+    <div class="quick" style="margin-top:16px"><button class="opt" data-act="screen:fav" data-ic="heart">Favoritku</button><button class="opt" data-act="screen:guide" data-ic="star">Free Guide</button></div>
   </div>
 </section>
 
-<section id="s1" class="scr">
-  <span class="pill" data-ic="palette" data-sz="12">Langkah 1</span>
-  <h2 style="margin-top:8px">Warna kulitmu yang mana?</h2>
-  <p class="sub">Pilih yang paling mirip ya.</p>
+<section id="s1" class="scr"><div id="p1">
+  <span class="pill np" data-ic="palette" data-sz="12">Langkah 1</span>
+  <h2 class="np" style="margin-top:8px">Warna kulitmu yang mana?</h2>
+  <p class="sub" style="margin-bottom:10px">Pilih yang paling mirip ya.</p>
   <div id="skinBox"></div>
+  <div id="toneBlk">
   <p class="small" style="margin:14px 0 8px"><b>Opsional:</b> undertone kulit (boleh dilewati)</p>
   <div class="tiles" id="toneOpts"></div>
   <button class="link" data-act="tone:" data-ic="skip" data-sz="14">Lewati, aku nggak yakin</button>
-  <div class="navbar"><button class="opt" data-act="screen:home" data-ic="back" data-sz="16">Kembali</button><button class="cta" data-act="go:s2" data-ie="arrow">Lanjut ke Langkah 2</button></div>
-</section>
+  </div>
+  <div class="navbar np"><button class="opt" data-act="screen:home" data-ic="back" data-sz="16">Kembali</button><button class="cta" data-act="go:s2" data-ie="arrow">Lanjut ke Langkah 2</button></div>
+</div></section>
 
-<section id="s2" class="scr">
-  <span class="pill" data-ic="hanger" data-sz="12">Langkah 2</span>
-  <h2 style="margin-top:8px">Baju apa yang udah kamu punya?</h2>
-  <p class="sub">Boleh pilih 1 atau lebih, atau iseng acak kombo.</p>
+<section id="s2" class="scr"><div id="p2">
+  <span class="pill np" data-ic="hanger" data-sz="12">Langkah 2</span>
+  <h2 class="np" style="margin-top:8px">Baju apa yang udah kamu punya?</h2>
+  <p class="sub" style="margin-bottom:10px">Boleh pilih 1 atau lebih.</p>
   <div id="bajuBox"></div>
   <div class="add"><input id="ci" placeholder="Atau ketik warna sendiri, misal: Coklat kopi" maxlength="30"><button class="cta" data-act="custom" data-ic="plus">Tambah</button></div>
   <div class="chips" id="bajuList"></div>
   <p class="small" style="margin-bottom:8px"><b>Gaya padu padan:</b></p>
   <div class="chips" id="gayaOpts"></div>
-  <button class="link" data-act="acak" data-ic="sparkle" data-sz="14">Acak kombo seru</button>
   <div class="navbar"><button class="opt" data-act="go:s1" data-ic="back" data-sz="16">Kembali</button><button class="cta" data-act="hasil" data-ic="sparkle">Lihat Hasilku</button></div>
-</section>
+</div></section>
 
 <section id="s3" class="scr">
   <span class="pill" data-ic="sparkle" data-sz="12">Langkah 3</span>
@@ -194,11 +195,7 @@ details ul,details ol{margin:6px 0 10px 20px;font-size:.86rem}details b{font-siz
   <button class="cta" data-act="dl" data-ic="download">Download Free Guide (PDF)</button>
 </div></section>
 </main>
-<footer>
-  <div>@eWarna.id</div>
-  <button class="bg-test" id="bgBtn" data-act="bgtest" data-ic="palette" data-sz="13">BG: Gradasi Lembut</button>
-</footer>
-
+<footer>@eWarna.id</footer>
 <div id="ov"><div id="md"></div></div>
 <div id="toast"></div>
 
@@ -227,6 +224,7 @@ const EXTRA=[["Biru Dongker","#1F3A5F"],["Coral Lembut","#E8907A"],["Merah Bata"
 const SHOES=[["Putih","#FFFFFF"],["Krem","#EFE3CC"],["Coklat Susu","#A67B5B"],["Abu Perak","#BFC3C8"],["Hitam","#111111"]];
 const OCC=[["Harian","Sederhana"],["Kerja","Klasik"],["Kondangan","Modern"],["Hangout","Kasual Rapi"],["Weekend santai","Earthy / Hangat"]];
 const CLASH=[["Merah Terang","#E02020"],["Hijau Neon","#2FD14F"],["Oranye Terang","#FF8A00"],["Ungu Terang","#8E3BE0"],["Kuning Stabilo","#F5E100"],["Biru Elektrik","#1E6BFF"]];
+/* kamus kata kunci untuk warna ketikan sendiri (yang spesifik di atas) */
 const DICT=[["telur asin","#9FCFC7"],["merah muda","#E88CAA"],["hijau botol","#1F4D3A"],["sage","#9CAF88"],["zaitun,olive","#6B7A3A"],["army,lumut","#4B5320"],["zamrud,emerald","#1E7A5A"],["tosca,teal,turkis","#2A7F8E"],["navy,dongker","#0F2A3D"],["denim","#4F6D8F"],["maroon,marun,burgundy,anggur","#7A2E3A"],["terakota,terracotta,terracota","#C2603F"],["bata","#B5483A"],["mustard","#D4A21F"],["kopi,mocca,moka","#5A3E2B"],["susu,latte","#A67B5B"],["krem,cream,gading","#F3EAD7"],["beige,nude","#D9C7A7"],["khaki","#C2B280"],["salmon,coral,peach","#F0937A"],["dusty,rose,blush","#D8A7A7"],["lavender,lilac","#B7A3D6"],["silver,perak","#BFC3C8"],["emas,gold","#C9A227"],["magenta,fuchsia","#B02A7A"],["oranye,orange,jingga","#F08A24"],["kuning,yellow","#E8C53A"],["hijau,ijo,green","#3F8F5A"],["biru,blue","#2F5DA8"],["merah,red","#C62828"],["ungu,purple","#7B4FA0"],["pink","#E88CAA"],["coklat,cokelat,brown","#7B5238"],["hitam,black","#111111"],["putih,white","#FFFFFF"],["abu,grey,gray","#9AA0A6"]];
 const SALAH=["Pakai terlalu banyak warna sekaligus.","Atasan dan bawahan sama-sama terang.","Belum kenal warna kulit sendiri.","Pilih warna cuma karena lagi tren.","Mix motif ramai tanpa warna netral.","Lupa menyamakan warna aksesoris.","Ke kondangan pakai warna yang terlalu kusam."];
 const IC={
@@ -260,11 +258,11 @@ const ic=(n,z=18)=>`<svg class="ic" width="${z}" height="${z}" viewBox="0 0 24 2
 const GI={"Semua Gaya":"grid","Sederhana":"circle","Klasik":"crown","Modern":"bolt","Earthy / Hangat":"leaf","Kasual Rapi":"shirt"};
 const TI={"Hangat":["sun","Urat hijau","#6BA368"],"Sejuk":["drop","Urat biru / ungu","#5B6FD0"],"Netral":["balance","Campur / ragu","linear-gradient(90deg,#6BA368,#5B6FD0)"]};
 const DASH=[
- {n:1,i:"palette",t:"Cek Warna Kulit",l:"Kulit",sws:["#F6D9C4","#E8C39E","#C68E5E","#6B4A32"],d:"Pilih warna kulit dan, kalau mau, undertone-mu. Jadi kamu tahu warna mana yang bikin kulit makin cerah dan mana yang sebaiknya dihindari.",b:"Mulai Langkah 1"},
- {n:2,i:"hanger",t:"Baju yang Kamu Punya",l:"Baju",sws:["#9CAF88","#2A7F8E","#7A2E3A","#D4A21F"],d:"Pilih atau ketik warna baju di lemarimu, lalu pilih gayamu. Rekomendasinya dicocokkan sama baju yang benar-benar kamu punya.",b:"Buka Langkah 2"},
- {n:3,i:"sparkle",t:"Hasil Padu Padan",l:"Hasil",sws:["#1F3A5F","#F2EEE3","#D63F76","#1E7A5A"],d:"Dapat warna yang pas, warna yang dihindari, kombinasi per gaya, dan ide outfit lengkap. Bisa disimpan ke Favoritku.",b:"Lihat Hasil Langkah 3"}];
+ {n:1,i:"palette",t:"Cek Warna Kulit",l:"Kulit",d:"Pilih warna kulit dan, kalau mau, undertone-mu. Jadi kamu tahu warna mana yang bikin kulit makin cerah dan mana yang sebaiknya dihindari.",b:"Mulai Langkah 1"},
+ {n:2,i:"hanger",t:"Baju yang Kamu Punya",l:"Baju",d:"Pilih atau ketik warna baju di lemarimu, lalu pilih gayamu. Rekomendasinya dicocokkan sama baju yang benar-benar kamu punya.",b:"Buka Langkah 2"},
+ {n:3,i:"sparkle",t:"Hasil Padu Padan",l:"Hasil",d:"Dapat warna yang pas, warna yang dihindari, kombinasi per gaya, dan ide outfit lengkap. Bisa disimpan ke Favoritku.",b:"Lihat Hasil Langkah 3"}];
 const pil=(t,i)=>`<span class="pill">${ic(i,12)}${t}</span>`,stag=st=>`<span class="tg">${ic(GI[st]||"grid",11)}${st}</span>`;
-const PLAN={19:{nama:"Hemat",fitur:["Sekali bayar, tanpa langganan bulanan","Simpan kombinasi & wardrobe favorit","Mix & match tambahan"]},29:{nama:"Lengkap",fitur:["Sekali bayar, tanpa langganan bulanan","Semua fitur paket Hemat","Daftar belanja anti salah beli"]}};
+const PLAN={19:{nama:"Hemat",fitur:["Simpan kombinasi & wardrobe favorit","Mix & match tambahan"]},29:{nama:"Lengkap",fitur:["Semua fitur paket Hemat","Daftar belanja anti salah beli"]}};
 
 /* ===== 2. MESIN WARNA ===== */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -286,7 +284,7 @@ function harmoni(bh,ch){
  if(dl>.35)r+=" Kontras terang-gelapnya rapi.";
  if(dl<.1&&!isN(a)&&hd(a.h,b.h)<15)s-=.6;
  return[s,r]}
-const vibeBadge=s=>s>=1.25?"Clop banget":s>=.9?"Serasi":s>=.55?"Aman & kalem":"Berani";
+/* pilih pasangan terbaik: warna baju + gaya + kulit + undertone */
 function pick(base,pool,n,skin,tone,skip){
  const K=skin?KULIT[skin]:null;
  return pool.filter(c=>c[1]!=base.h&&!(K&&near(c[1],K.hindar[1]))).map(c=>{
@@ -297,6 +295,7 @@ function pick(base,pool,n,skin,tone,skip){
   if(tone=="Sejuk"&&!isN(x)&&x.h>150&&x.h<280)s+=.2;
   return[c[0],c[1],r,s]}).sort((a,b)=>b[3]-a[3]).slice(0,n)}
 function cssHex(t){if(/\s|^(inherit|initial|unset|revert|transparent|currentcolor)$/i.test(t))return null;const e=document.createElement("i");e.style.color=t;if(!e.style.color)return null;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();const m=c.match(/\d+/g);return m?toHex(m.slice(0,3).map(Number)):null}
+/* warna ketikan sendiri -> {n,h,note} */
 function kenali(t){
  const low=t.toLowerCase(),n=t.trim().replace(/\s+/g," ").replace(/^./,c=>c.toUpperCase());
  if(/^#?[0-9a-f]{6}$/i.test(low.trim()))return{n:n.toUpperCase().replace(/^#?/,"#"),h:"#"+low.trim().replace("#","")};
@@ -310,7 +309,7 @@ function kenali(t){
  return{n,h:"#B8AFA3",note:`Warna "${n}" belum ada di kamus, jadi kami anggap netral (taupe) supaya padanannya tetap aman.`}}
 
 /* ===== 3. STATE, PENYIMPANAN, UTIL ===== */
-const $=s=>document.querySelector(s),S={scr:null,open:{},dash:null,skin:null,tone:null,baju:[],gaya:"Semua Gaya",more:{mm:false,bl:false},bgPolos:false};
+const $=s=>document.querySelector(s),S={scr:null,open:{},dash:null,skin:null,tone:null,baju:[],gaya:"Semua Gaya",more:{mm:false,bl:false}};
 let DB;try{DB=JSON.parse(localStorage.getItem("ewdb"))}catch(e){}DB=DB||{users:{},cur:null};
 const persist=()=>{try{localStorage.setItem("ewdb",JSON.stringify(DB))}catch(e){}};
 const me=()=>DB.users[DB.cur]||null,tier=()=>me()?me().tier:0;
@@ -322,37 +321,28 @@ function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";cl
 function modal(h){$("#md").innerHTML=`<button class="x" data-act="close" aria-label="Tutup">${ic("x",16)}</button>${h}`;$("#ov").classList.add("show")}
 const closeM=()=>$("#ov").classList.remove("show");
 const SCR=["home","s1","s2","s3","fav","guide"],NAV=[];
-function applyBG(){
- document.body.classList.toggle("bg-polos",!!S.bgPolos);
- const btn=$("#bgBtn");
- if(btn)btn.innerHTML=ic("palette",13)+(S.bgPolos?"BG: Polos Terang":"BG: Gradasi Lembut");
-}
-function toggleBG(){
- S.bgPolos=!S.bgPolos;
- try{localStorage.setItem("ew_bg",S.bgPolos?"polos":"grad")}catch(e){}
- applyBG();
- toast(S.bgPolos?"Mode tes: background polos terang":"Mode tes: background gradasi lembut");
-}
 function show(id,back){
  if(!back&&S.scr&&S.scr!=id){NAV.push(S.scr);if(NAV.length>20)NAV.shift()}
  S.scr=id;SCR.forEach(x=>document.getElementById(x).classList.toggle("cur",x==id));
- document.body.className="sc-"+id+(S.bgPolos?" bg-polos":"");
+ document.body.className="sc-"+id;
  if(id=="fav")renderHeader();
  renderOpts();window.scrollTo(0,0);
  const e=document.getElementById(id);e.setAttribute("tabindex","-1");e.focus({preventScroll:true});
 }
-const go=id=>SCR.includes(id)?show(id):document.getElementById(id).scrollIntoView();
+const go=id=>{if(id=="s1"||id=="s2"){S.dash=id=="s1"?1:2;show("home")}else if(SCR.includes(id))show(id);else document.getElementById(id).scrollIntoView()};
 
 /* ===== 4. TAMPILAN LANGKAH 1 & 2 ===== */
 function dd(id,label,items,sel){
  return `<div class="dd" id="${id}"><button class="opt" data-act="dd:${id}">${sel?sw(sel[1])+`<span>${sel[0]}</span>`:`<span>${label}</span>`}<em>${ic("chevron",16)}</em></button><div class="ddl">${items.map((x,i)=>`<button class="opt" data-act="${id}:${i}">${sw(x[1])}<span>${x[0]}<small>${x[2]||x[1]}</small></span></button>`).join("")}</div></div>`}
 const SK=Object.keys(KULIT).map(k=>[k,KULIT[k].h]);
 function stepOk(){return[!!S.skin,S.baju.length>0,!!(S.skin&&S.baju.length&&$("#hasil .rs"))]}
+function parkSteps(){[1,2].forEach(n=>{const p=document.getElementById("p"+n),h=document.getElementById("s"+n);if(p.parentNode!==h)h.appendChild(p);p.classList.remove("inpanel")})}
 function renderDash(){
- const ok=stepOk(),d=S.dash?DASH[S.dash-1]:null,done=ok.filter(Boolean).length;
- $("#dash").innerHTML=`<div class="tiles3" role="group" aria-label="Tiga langkah">`+DASH.map((x,i)=>`<button class="dt ${S.dash==x.n?"on":""} ${ok[i]?"ok":""}" data-act="dash:${x.n}" aria-expanded="${S.dash==x.n}" aria-controls="dpanel"><span class="num">${x.n}</span>${ic(x.i,26)}<span class="strip">${x.sws.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span>${x.l}</span><span class="stt">${ok[i]?"Siap":"Tap ya"}</span></button>`).join("")+`</div>`+
- (done?`<p class="small" style="margin-top:10px">Progresmu: <b>${done}/3</b> siap${done==3?" — hasil padu padan sudah bisa dibuka!":""}</p>`:"")+
- (d?`<div class="dp" id="dpanel" role="region" aria-label="${d.t}"><button class="cl" data-act="dash:${d.n}" aria-label="Tutup penjelasan">${ic("x",14)}</button><h3>${ic(d.i,20)}Langkah ${d.n}: ${d.t}</h3><p>${d.d}</p><button class="cta mini" data-act="dgo:${d.n}">${ic("arrow",16)}${d.b}</button></div>`:"");
+ parkSteps();
+ const ok=stepOk(),d=S.dash?DASH[S.dash-1]:null,box=d&&d.n<3;
+ $("#dash").innerHTML=`<div class="tiles3" role="group" aria-label="Tiga langkah">`+DASH.map((x,i)=>`<button class="dt ${S.dash==x.n?"on":""} ${ok[i]?"ok":""}" data-act="dash:${x.n}" aria-expanded="${S.dash==x.n}" aria-controls="dpanel"><span class="num">${x.n}</span>${ic(x.i,30)}<span>${x.l}</span><span class="stt">${ok[i]?"Siap":"Tap ya"}</span></button>`).join("")+`</div>`+
+ (d?`<div class="dp" id="dpanel" role="region" aria-label="${d.t}"><button class="cl" data-act="dash:${d.n}" aria-label="Tutup">${ic("x",14)}</button><h3>${ic(d.i,20)}Langkah ${d.n}: ${d.t}</h3>${box?`<div id="dslot"></div>`:`<p>${d.d}</p><button class="cta mini" data-act="dgo:${d.n}">${ic("arrow",16)}${d.b}</button>`}</div>`:"");
+ if(box){const pn=document.getElementById("p"+d.n);$("#dslot").appendChild(pn);pn.classList.add("inpanel")}
 }
 function renderOpts(){
  $("#skinBox").innerHTML=dd("skinDD","Pilih warna kulit...",SK,S.skin?[S.skin,KULIT[S.skin].h]:null);
@@ -360,6 +350,7 @@ function renderOpts(){
  $("#bajuBox").innerHTML=dd("bajuDD","Pilih warna baju, lalu tambahkan...",WARNA,null);
  $("#bajuList").innerHTML=S.baju.length?S.baju.map((b,i)=>`<span class="chip">${sw(b.h)}${esc(b.n)}<button data-act="rm:${i}" aria-label="Hapus ${esc(b.n)}">${ic("x",14)}</button></span>`).join(""):`<span class="small">Belum ada baju dipilih.</span>`;
  $("#gayaOpts").innerHTML=GAYA.map(g=>`<button class="chip gy ${S.gaya==g?"on":""}" data-act="gaya:${g}">${ic(GI[g],16)}${g}</button>`).join("");
+ $("#toneBlk").style.display=S.skin?"":"none";
  const ok=stepOk();renderDash();
  $("#steps").innerHTML=["Kulit","Baju","Hasil"].map((t,i)=>`<button class="st ${ok[i]?"ok":""} ${S.scr=="s"+(i+1)?"cur":""}" data-act="go:s${i+1}" aria-label="Langkah ${i+1}: ${t}"><b>${i+1}</b><span>${t}</span></button>`).join("");
 }
@@ -367,26 +358,19 @@ function addBaju(b){
  if(S.baju.some(x=>x.h==b.h&&x.n.toLowerCase()==b.n.toLowerCase()))return toast("Warna itu sudah ada di daftar");
  S.baju.push(b);renderOpts();if(b.note)toast(b.note);
 }
-function acakKombo(){
- if(!S.skin)S.skin=SK[Math.floor(Math.random()*SK.length)][0];
- if(!S.baju.length){const w=WARNA[Math.floor(Math.random()*WARNA.length)];S.baju.push({n:w[0],h:w[1]})}
- const stylesOnly=GAYA.slice(1);
- S.gaya=stylesOnly[Math.floor(Math.random()*stylesOnly.length)];
- renderOpts();renderHasil();go("s3");
- toast(`Kombo acak: ${S.baju[S.baju.length-1].n} + gaya ${S.gaya}`);
-}
 
 /* ===== 5. HASIL (LANGKAH 3) ===== */
 function lockBox(title,inner,need,label){
  if(tier()>=need)return `<div class="card">${pil(title,TI2[title]||"sparkle")}${inner}</div>`;
- return `<div class="card lock">${pil(title,TI2[title]||"sparkle")}<div class="blur">${inner}</div><div class="over"><b>Terkunci · Sekali bayar</b><button class="cta mini" data-act="plan">${ic("lock",16)}${label}</button></div></div>`}
+ return `<div class="card lock">${pil(title,TI2[title]||"sparkle")}<div class="blur">${inner}</div><div class="over"><b>Terkunci</b><button class="cta mini" data-act="plan">${ic("lock",16)}${label}</button></div></div>`}
 const TI2={'Mix & Match Tambahan':'sparkle','Daftar Belanja Anti Salah Beli':'bag'};
-const rowKomb=(b,list,lbl)=>`<div class="row"><div class="sws">${sw(b.h)}${list.map(x=>sw(x[1])).join("")}</div><div><b>${lbl}: ${esc(b.n)} + ${list.map(x=>x[0]).join(" atau ")} <span class="tg">${vibeBadge(list[0][3]||1)}</span></b><small>${list[0][2]}</small></div></div>`;
+const rowKomb=(b,list,lbl)=>`<div class="row"><div class="sws">${sw(b.h)}${list.map(x=>sw(x[1])).join("")}</div><div><b>${lbl}: ${esc(b.n)} + ${list.map(x=>x[0]).join(" atau ")}</b><small>${list[0][2]}</small></div></div>`;
 function renderHasil(){
  const o=$("#hasil");
  if(!S.skin||!S.baju.length){o.innerHTML=`<div class="card"><p>Pilih warna kulit (langkah 1) dan minimal 1 warna baju (langkah 2) dulu ya.</p></div>`;renderOpts();return}
  const K=KULIT[S.skin],sel=S.gaya!="Semua Gaya",styles=sel?[S.gaya]:Object.keys(POOL),P=(b,st,n,sk)=>pick(b,POOL[st],n,S.skin,S.tone,sk);
  let h=`<div class="card">${pil("Warna Pas Buat Kulitmu","check")}`+K.aman.map(a=>`<div class="row">${sw(a[1],1)}<div><b>${a[0]}</b><small>${a[2]}</small></div></div>`).join("")+(S.tone?`<p class="small" style="margin-top:10px">Tips undertone ${S.tone}: ${TONE[S.tone][1]}</p>`:"")+`</div>`;
+ /* hati-hati */
  let w=`<div class="row">${sw(K.hindar[1],1)}<div><b>${K.hindar[0]}</b><small>${K.hindar[2]}</small></div></div>`;
  S.baju.forEach(b=>{const c=hsl(b.h);
   if(near(b.h,K.hindar[1])&&!isN(c))w+=`<div class="row">${sw(b.h,1)}<div><b>${esc(b.n)} dekat wajah</b><small>Warnanya mirip warna yang kurang pas di kulitmu. Pasang hijab/luaran ${K.aman[0][0]} dekat wajah.</small></div></div>`;
@@ -395,28 +379,28 @@ function renderHasil(){
   else w+=`<div class="row">${sw(b.h)}<div><b>${esc(b.n)}</b><small>Warna kalem, aman. Cukup hindari 2 warna ngejreng sekaligus.</small></div></div>`});
  h+=`<div class="card dark">${pil("Hati-hati","alert")}${w}</div>`;
  const det=h;h="";
- S.baju.forEach((b,idx)=>{
-  const isOddLast=(idx===S.baju.length-1)&&(S.baju.length%2===1);
-  let c=`<div class="card ${isOddLast?"full":""}">${pil("Padu Padan "+esc(b.n),"palette")}`+(()=>{const used=[];return styles.map(st=>{const l=P(b,st,sel?3:2,used);l.forEach(x=>used.push(x[1]));return rowKomb(b,l,st)}).join("")})();
+ /* per baju */
+ S.baju.forEach(b=>{
+  let c=`<div class="card ${S.baju.length%2&&0?"full":""}">${pil("Padu Padan "+esc(b.n),"palette")}`+(()=>{const used=[];return styles.map(st=>{const l=P(b,st,sel?3:2,used);l.forEach(x=>used.push(x[1]));return rowKomb(b,l,st)}).join("")})();
   const hari=P(b,sel?S.gaya:"Sederhana",3),ker=P(b,sel?S.gaya:"Klasik",3),aca=P(b,sel?S.gaya:"Modern",3),i=sel?1:0,j=sel?2:0;
   const luar=K.aman.find(a=>!near(a[1],b.h))||K.aman[0];
   c+=`<p class="small" style="margin-top:12px"><b>Ide mix & match:</b><br>Harian: ${esc(b.n)} + ${hari[0][0]}, hijab/luaran ${luar[0]}.<br>Kerja: ${esc(b.n)} + ${ker[Math.min(i,2)][0]}, luaran ${K.aman[1][0]}.<br>Kondangan: ${esc(b.n)} + ${aca[Math.min(j,2)][0]}, aksesori ${K.aman[2][0]}.</p>`;
   if(b.note)c+=`<p class="small" style="margin-top:8px"><i>${esc(b.note)}</i></p>`;
   h+=c+`</div>`});
  const gy=h;h="";
+ /* dari lemari sendiri */
  if(S.baju.length>1){const pr=[];for(let a=0;a<S.baju.length;a++)for(let z=a+1;z<S.baju.length;z++){const[s,r]=harmoni(S.baju[a].h,S.baju[z].h);pr.push([S.baju[a],S.baju[z],s,r])}
-  pr.sort((x,y)=>y[2]-x[2]);h+=`<div class="card">${pil("Dari Lemarimu Sendiri","hanger")}`+pr.slice(0,3).map(p=>`<div class="row"><div class="sws">${sw(p[0].h)}${sw(p[1].h)}</div><div><b>${esc(p[0].n)} + ${esc(p[1].n)} <span class="tg">${vibeBadge(p[2])}</span></b><small>${p[2]>.7?p[3]:"Bisa dicoba, tambahkan warna netral biar lebih aman."}</small></div></div>`).join("")+`</div>`}
+  pr.sort((x,y)=>y[2]-x[2]);h+=`<div class="card">${pil("Dari Lemarimu Sendiri","hanger")}`+pr.slice(0,3).map(p=>`<div class="row"><div class="sws">${sw(p[0].h)}${sw(p[1].h)}</div><div><b>${esc(p[0].n)} + ${esc(p[1].n)}</b><small>${p[2]>.7?p[3]:"Bisa dicoba, tambahkan warna netral biar lebih aman."}</small></div></div>`).join("")+`</div>`}
  const lm=h,short=S.skin.split(" /")[0];
- const kpis=`<div class="kpis"><span class="kpi">${K.aman.length} Warna Aman</span><span class="kpi">${S.baju.length} Baju Dicek</span><span class="kpi">${esc(S.gaya)}</span></div>`;
- const ring=`<div class="card">${pil("Ringkasan Hasilmu","sparkle")}${kpis}<p class="sh" style="margin-top:12px">${ic("check",14)}Warna pas buat kulit ${short}</p><div class="cw">${K.aman.map(a=>`<span class="chip">${sw(a[1])}${a[0]}</span>`).join("")}</div><p class="sh" style="margin-top:12px">${ic("alert",14)}Hindari</p><div class="cw"><span class="chip bad">${sw(K.hindar[1])}${K.hindar[0]}</span></div><p class="sh" style="margin-top:12px">${ic("palette",14)}Padu padan teratas</p>`+S.baju.map(b=>{const p=P(b,sel?S.gaya:"Sederhana",1)[0];return `<div class="row"><div class="sws">${sw(b.h)}${sw(p[1])}</div><div><b>${esc(b.n)} + ${p[0]} <span class="tg">${vibeBadge(p[3]||1)}</span></b><small>${p[2]}</small></div></div>`}).join("")+`</div>`;
+ const ring=`<div class="card">${pil("Ringkasan Hasilmu","sparkle")}<p class="sh" style="margin-top:12px">${ic("check",14)}Warna pas buat kulit ${short}</p><div class="cw">${K.aman.map(a=>`<span class="chip">${sw(a[1])}${a[0]}</span>`).join("")}</div><p class="sh" style="margin-top:12px">${ic("alert",14)}Hindari</p><div class="cw"><span class="chip bad">${sw(K.hindar[1])}${K.hindar[0]}</span></div><p class="sh" style="margin-top:12px">${ic("palette",14)}Padu padan teratas</p>`+S.baju.map(b=>{const p=P(b,sel?S.gaya:"Sederhana",1)[0];return `<div class="row"><div class="sws">${sw(b.h)}${sw(p[1])}</div><div><b>${esc(b.n)} + ${p[0]}</b><small>${p[2]}</small></div></div>`}).join("")+`</div>`;
  const ACC=(key,ico,t,sub,inner,lk)=>`<div class="acc ${S.open[key]?"open":""}"><button class="accb" data-act="acc:${key}" aria-expanded="${!!S.open[key]}">${ic(ico,20)}<span>${t}<small>${sub}</small></span>${lk?ic("lock",16):""}<em>${ic("chevron",18)}</em></button><div class="accc">${inner}</div></div>`;
  let o2=`<div class="rs">`+ring+`<div style="margin-top:14px"><button class="cta" data-act="savefav">${ic("heart",18)}Simpan Kombinasi Ini</button></div><p class="small" style="margin:16px 0 0">Mau lebih detail? Buka satu per satu:</p>`;
  o2+=ACC("det","check","Detail warna pas & hati-hati","Alasan tiap warna",`<div class="res">${det}</div>`);
  o2+=ACC("gy","palette","Padu padan per gaya","Aman, elegan, wani + ide outfit",`<div class="res">${gy}</div>`);
  if(lm)o2+=ACC("lm","hanger","Dari lemarimu sendiri","Baju mana yang cocok dipadukan",lm);
- o2+=ACC("mm","sparkle","Mix & Match Tambahan",tier()>=19?"Pasangan baru & outfit lengkap":"Fitur paket · Sekali bayar",lockBox("Mix & Match Tambahan",mmHTML(),19,"Buka Paket Lengkap"),tier()<19);
- o2+=ACC("bl","bag","Daftar Belanja Anti Salah Beli",tier()>=29?"Prioritas beli per kategori":"Fitur paket Lengkap · Sekali bayar",lockBox("Daftar Belanja Anti Salah Beli",blHTML(),29,tier()>=19?"Naik ke Rp29.000":"Buka Paket Lengkap"),tier()<29);
- if(tier()<29)o2+=`<div class="card dark">${pil("Paket Lengkap","star")}<h2 style="margin:8px 0 4px;font-size:1.15rem">Simpan favorit & belanja nggak zonk</h2><p class="small" style="margin-bottom:12px">Mulai ${rp(19000)}, sekali bayar tanpa langganan.</p><button class="cta" data-act="plan">${ic("star",18)}Lihat Paket</button></div>`;
+ o2+=ACC("mm","sparkle","Mix & Match Tambahan",tier()>=19?"Pasangan baru & outfit lengkap":"Fitur paket",lockBox("Mix & Match Tambahan",mmHTML(),19,"Buka Paket Lengkap"),tier()<19);
+ o2+=ACC("bl","bag","Daftar Belanja Anti Salah Beli",tier()>=29?"Prioritas beli per kategori":"Fitur paket Lengkap",lockBox("Daftar Belanja Anti Salah Beli",blHTML(),29,tier()>=19?"Naik ke Rp29.000":"Buka Paket Lengkap"),tier()<29);
+ if(tier()<29)o2+=`<div class="card dark">${pil("Paket Lengkap","star")}<h2 style="margin:8px 0 4px;font-size:1.15rem">Simpan favorit & belanja nggak zonk</h2><p class="small" style="margin-bottom:12px">Mulai ${rp(19000)}, sekali bayar.</p><button class="cta" data-act="plan">${ic("star",18)}Lihat Paket</button></div>`;
  o.innerHTML=o2+`</div>`;renderOpts();
 }
 
@@ -428,19 +412,22 @@ function blocksOut(blocks,limit,btn,key,label){
  return h+(btn?`<div class="more"><button class="chip" data-act="more:${key}">${label}${ic("chevron",14)}</button></div>`:"")}
 function mmHTML(){
  const K=KULIT[S.skin],sel=S.gaya!="Semua Gaya",sts=sel?[S.gaya]:Object.keys(POOL),nF=sel?3:2,B=[],open=tier()>=19;
+ /* 1. pasangan baru per baju x gaya (di luar yang sudah tampil gratis) */
  S.baju.forEach(b=>{const used=[],rows=[];
   sts.forEach(st=>pick(b,POOL[st],nF,S.skin,S.tone,used).forEach(x=>used.push(x[1])));
   sts.forEach(st=>{const l=pick(b,POOL[st],99,S.skin,S.tone,used).filter(x=>!used.includes(x[1])).slice(0,sel?3:2);if(!l.length)return;l.forEach(x=>used.push(x[1]));
    rows.push(`<div class="row"><div class="sws">${sw(b.h)}${l.map(x=>sw(x[1])).join("")}</div><div><b>${esc(b.n)} + ${l.map(x=>x[0]).join(" atau ")} ${stag(st)}</b><small>${l[0][2]}</small></div></div>`)});
   if(rows.length)B.push({t:`Pasangan baru untuk ${esc(b.n)}`,rows})});
+ /* 2. outfit lengkap: atasan, bawahan, outer, hijab/scarf, sepatu */
  S.baju.forEach(b=>{const used=[],rows=[];
   OCC.forEach((o,i)=>{const st=sel?S.gaya:o[1],l=pick(b,POOL[st],99,S.skin,S.tone,used)[0];if(!l)return;used.push(l[1]);
    const ok=K.aman.filter(a=>!near(a[1],b.h)&&!near(a[1],l[1])),A=ok.length?ok:K.aman,out=A[i%A.length],hij=A[(i+1)%A.length],sh=pick({n:"",h:l[1]},SHOES,1,S.skin,S.tone)[0]||SHOES[0];
    rows.push(`<div class="row" style="flex-direction:column;align-items:flex-start"><div><b>${o[0]} ${stag(st)}</b><small>Atasan ${esc(b.n)}, bawahan ${l[0]}, outer ${out[0]}, hijab/scarf ${hij[0]}, sepatu ${sh[0]}.</small><small>${l[2]}</small></div><div class="sws m">${[b.h,l[1],out[1],hij[1],sh[1]].map(h=>sw(h)).join("")}</div></div>`)});
   B.push({t:`Outfit lengkap dengan ${esc(b.n)}`,rows})});
+ /* 3. semua kemungkinan antar baju yang dimiliki */
  if(S.baju.length>1){const pr=[];for(let a=0;a<S.baju.length;a++)for(let z=a+1;z<S.baju.length;z++){const[x,r]=harmoni(S.baju[a].h,S.baju[z].h);pr.push([S.baju[a],S.baju[z],x,r])}
   pr.sort((x,y)=>y[2]-x[2]);
-  B.push({t:"Antar bajumu sendiri",rows:pr.map(p=>`<div class="row"><div class="sws">${sw(p[0].h)}${sw(p[1].h)}</div><div><b>${esc(p[0].n)} + ${esc(p[1].n)} <span class="tg">${vibeBadge(p[2])}</span></b><small>${p[2]>.7?p[3]:"Tambahkan warna netral (putih, krem, abu) biar nggak tabrakan."}</small></div></div>`)})}
+  B.push({t:"Antar bajumu sendiri",rows:pr.map(p=>`<div class="row"><div class="sws">${sw(p[0].h)}${sw(p[1].h)}</div><div><b>${esc(p[0].n)} + ${esc(p[1].n)} <span class="tg">${p[2]>.9?"Sangat serasi":p[2]>.7?"Serasi":"Pakai penyeimbang"}</span></b><small>${p[2]>.7?p[3]:"Tambahkan warna netral (putih, krem, abu) biar nggak tabrakan."}</small></div></div>`)})}
  const total=B.reduce((a,b)=>a+b.rows.length,0),lim=!open?3:S.more.mm?total:8;
  return blocksOut(B,lim,open&&total>8,"mm",S.more.mm?"Tampilkan lebih sedikit":`Tampilkan lebih banyak (+${total-8})`)||`<p class="small">Tambahkan warna baju dulu ya.</p>`}
 const CATS=["Bawahan","Atasan / Dalaman","Outer / Cardigan","Hijab / Scarf","Sepatu & Tas","Aksen"];
@@ -464,6 +451,7 @@ function blHTML(){
  B.push({t:"Kunci lemari: paling serbaguna",rows:anc.map(c=>row(c))});
  let hidden=0;
  CATS.forEach(cat=>{const l=C.filter(c=>c.cat==cat&&!anc.includes(c));if(!l.length)return;hidden+=Math.max(0,l.length-cap);B.push({t:cat,rows:l.slice(0,cap).map(row)})});
+ /* hindari */
  const av=[`<div class="row">${sw(K.hindar[1],1)}<div><b>${K.hindar[0]} <span class="tg">Hindari</span></b><small>${K.hindar[2]}</small></div></div>`],cl=[];
  S.baju.forEach(b=>{const c=hsl(b.h);if(c.s>.35&&!isN(c))CLASH.forEach(x=>{const d=hd(c.h,hsl(x[1]).h);if(d>45&&d<150&&!cl.some(y=>y[0]==x[0]))cl.push([x[0],x[1],b.n])})});
  cl.slice(0,2).forEach(x=>av.push(`<div class="row">${sw(x[1],1)}<div><b>${x[0]} <span class="tg">Tabrakan</span></b><small>Sama-sama ngejreng kalau dipadu ${esc(x[2])}.</small></div></div>`));
@@ -471,8 +459,7 @@ function blHTML(){
  dup.slice(0,2).forEach(x=>av.push(`<div class="row">${sw(x[1],1)}<div><b>${x[0]} <span class="tg">Udah mirip</span></b><small>Mirip ${esc(x[2])} yang sudah kamu punya, skip dulu.</small></div></div>`));
  av.push(`<p class="small" style="margin-top:8px">Aturan aman: maksimal 2 warna ngejreng dalam satu outfit.</p>`);
  B.push({t:"Jangan dibeli dulu",rows:av});
- return blocksOut(B,open?9999:3,open&&(hidden>0||exp),"bl",exp?"Tampilkan lebih sedikit":`Tampilkan lebih banyak (+${hidden})`)
-}
+ return blocksOut(B,open?9999:3,open&&(hidden>0||exp),"bl",exp?"Tampilkan lebih sedikit":`Tampilkan lebih banyak (+${hidden})`)}
 function renderHeader(){
  const u=me();if(u){const seen=new Set(),n=u.fav.length;u.fav=u.fav.filter(f=>{const k=favKey(f);if(seen.has(k))return false;seen.add(k);return true});if(u.fav.length!=n)persist()}
  $("#hdrBtn").innerHTML=ic("user",16)+(u?"Hai, "+esc(u.nama.split(" ")[0]):"Masuk / Daftar");
@@ -494,6 +481,7 @@ function guideText(){
  t+="\n\n=== 1 CEK WARNA KULIT ===\n"+Object.keys(KULIT).map(k=>`${k}: aman ${KULIT[k].aman.map(a=>a[0]).join(", ")}; hindari ${KULIT[k].hindar[0]}`).join("\n");
  return t+`\n\n=== ${SALAH.length} KESALAHAN PADU PADAN ===\n`+SALAH.map((x,i)=>`${i+1}. ${x}`).join("\n")+"\n\n@eWarna.id\n";
 }
+/* --- generator PDF ringan (tanpa pustaka luar; font Helvetica bawaan PDF) --- */
 const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
 function buildPDF(){
@@ -510,27 +498,32 @@ function buildPDF(){
  const np=()=>{if(ops){foot();pages.push(ops.join("\n"))}ops=[];pn++;y=M};
  const need=h=>{if(y+h>H-62)np()};
  const para=(t,x,z,b2,c,mw,lh)=>{wrap(t,z,b2,mw).forEach(l=>{need(z*lh);tx(l,x,y+z,z,b2,c);y+=z*lh})};
- const h2=t=>{need(60);y+=14;tx(t,M,y+16,16,1,MAR);rect(M,y+24,46,3,"#D63F76");y+=40};
+ const h2=(t,k)=>{need(k||90);y+=14;tx(t,M,y+16,16,1,MAR);rect(M,y+24,46,3,"#D63F76");y+=40};
  np();
- rect(0,0,W,168,MAR);tx("eWarna",M,78,38,1,"#FFFFFF");tx(".id",M+wd("eWarna",38,1),78,38,1,"#F7C9D8");
+ /* sampul */
+ rect(0,0,W,150,MAR);tx("eWarna",M,78,38,1,"#FFFFFF");tx(".id",M+wd("eWarna",38,1),78,38,1,"#F7C9D8");
  tx("Pas warnanya, naik gayanya.",M,102,13,0,"#FFFFFF");
  rect(M,122,86,20,"#F7C9D8");tx("FREE GUIDE",M+10,136,9,1,MAR);
- y=200;tx(GUIDE.length+" Padu Padan Paling Aman",M,y+24,26,1,MAR);y+=40;
+ y=180;tx(GUIDE.length+" Padu Padan Paling Aman",M,y+24,26,1,MAR);y+=40;
  para("1 Cek Warna Kulit, "+SALAH.length+" Kesalahan Padu Padan.",M,12,0,INK,W-2*M,1.4);y+=4;
  para("Panduan singkat biar kamu nggak bingung lagi pilih warna baju: mulai dari warna yang aman, warna yang cocok buat kulitmu, sampai kesalahan yang sering bikin outfit zonk.",M,10.5,0,INK,W-2*M,1.45);
+ /* 12 padu padan */
  h2(GUIDE.length+" Padu Padan Paling Aman");
  GD.forEach((g,i)=>{need(46);sq(M,y+2,22,g.b[1]);sq(M+30,y+2,22,g.p[1]);
   tx((i+1)+". "+g.b[0]+" + "+g.p[0],M+66,y+12,11,1,MAR);tx(g.st,W-M-wd(g.st,9,1),y+12,9,1,"#D63F76");
-  const ls=wrap(g.p[2],9.5,0,W-2*M-66);ls.forEach((l,j)=>tx(l,M+66,y+25+j*12,9.5,0,INK));y+=Math.max(36,16+ls.length*12+8)});
- h2("1 Cek Warna Kulit");
+  const ls=wrap(g.p[2],9.5,0,W-2*M-66);ls.forEach((l,j)=>tx(l,M+66,y+25+j*12,9.5,0,INK));y+=Math.max(32,14+ls.length*12+6)});
+ /* 1 cek warna kulit */
+ need(200);h2("1 Cek Warna Kulit",210);
  para("Pilih yang paling mirip dengan kulitmu, lalu pakai warna yang aman dan hindari warna yang bikin kulit kelihatan kusam.",M,10,0,INK,W-2*M,1.4);y+=6;
  Object.keys(KULIT).forEach(k=>{const K=KULIT[k];need(84);sq(M,y+2,26,K.h);tx(k,M+40,y+14,11.5,1,MAR);
-  tx("Aman:",M+40,y+32,9,1,INK);let x=M+78;K.aman.forEach(a=>{sq(x,y+23,11,a[1]);tx(a[0],x+16,y+32,9,0,INK);x+=16+wd(a[0],9,0)+10});
+  tx("Aman:",M+40,y+32,9,1,INK);let x=M+78;K.aman.forEach(a=>{sq(x,y+23,11,a[1]);tx(a[0],x+16,y+32,9,0,INK);x+=16+wd(a[0],9,0)+14});
   tx("Hindari:",M+40,y+50,9,1,"#D63F76");sq(M+90,y+41,11,K.hindar[1]);tx(K.hindar[0]+" - "+K.hindar[2],M+106,y+50,9,0,INK);y+=70});
- h2(SALAH.length+" Kesalahan Padu Padan");
+ /* 7 kesalahan */
+ need(340);h2(SALAH.length+" Kesalahan Padu Padan");
  SALAH.forEach((m,i)=>{need(30);rect(M,y,18,18,MAR);tx(String(i+1),M+(i<9?6:3.5),y+13,10,1,"#FFFFFF");para(m,M+30,11,0,INK,W-2*M-30,1.4);y+=10});
  y+=8;need(50);rect(M,y,W-2*M,44,"#FDEAF0");tx("Tips: maksimal 2 warna ngejreng dalam satu outfit.",M+14,y+26,10.5,1,MAR);y+=44;
  foot();pages.push(ops.join("\n"));
+ /* rakit file PDF */
  const o=[];o[1]="<< /Type /Catalog /Pages 2 0 R >>";o[2]=`<< /Type /Pages /Kids [${pages.map((_,i)=>`${6+2*i} 0 R`).join(" ")}] /Count ${pages.length} >>`;
  o[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";o[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
  o[5]="<< /Title (eWarna.id Free Guide) /Author (eWarna.id) /Producer (eWarna.id) >>";
@@ -577,7 +570,7 @@ function accModal(){
 }
 function planModal(){
  if(!me())return authModal("daftar","plan");
- modal(`<h2>Buka Paket Lengkap</h2><p class="sub">Sekali bayar, nggak ada langganan bulanan.</p>`+[19,29].filter(p=>p>tier()).map(p=>`<div class="plan"><b>${PLAN[p].nama}</b> <b class="pr" style="float:right">${rp(p*1000)}</b><ul>${PLAN[p].fitur.map(f=>`<li>${f}</li>`).join("")}</ul><button class="cta" data-act="pay:${p}">${ic("check",18)}Pilih ${PLAN[p].nama}</button></div>`).join(""));
+ modal(`<h2>Buka Paket Lengkap</h2><p class="sub">Sekali bayar, nggak ada langganan.</p>`+[19,29].filter(p=>p>tier()).map(p=>`<div class="plan"><b>${PLAN[p].nama}</b> <b class="pr" style="float:right">${rp(p*1000)}</b><ul>${PLAN[p].fitur.map(f=>`<li>${f}</li>`).join("")}</ul><button class="cta" data-act="pay:${p}">${ic("check",18)}Pilih ${PLAN[p].nama}</button></div>`).join(""));
 }
 function qr(seed){
  let r=seed,rnd=()=>(r=(r*1103515245+12345)&0x7fffffff)/0x7fffffff,c="";
@@ -586,7 +579,7 @@ function qr(seed){
  return `<svg class="qr" viewBox="0 0 25 25" fill="#8E2347">${c}</svg>`;
 }
 function payModal(p){
- modal(`<h2>Bayar ${rp(p*1000)}</h2><p class="small">Paket ${PLAN[p].nama} (sekali bayar). Scan QRIS di bawah lewat e-wallet atau m-banking.</p>${qr(p*7+3)}
+ modal(`<h2>Bayar ${rp(p*1000)}</h2><p class="small">Paket ${PLAN[p].nama}. Scan QRIS di bawah lewat e-wallet atau m-banking.</p>${qr(p*7+3)}
  <p class="small" style="text-align:center;margin-bottom:12px">Ini simulasi untuk uji coba, belum ada transaksi asli.</p><button class="cta" data-act="paid:${p}">${ic("check",18)}Simulasi: Saya Sudah Bayar</button>`);
 }
 const favKey=f=>[f.skin,f.tone||"",f.gaya||"Semua Gaya",f.baju.map(b=>b.n.toLowerCase()+"|"+b.h).sort().join(",")].join("#");
@@ -611,9 +604,9 @@ function onClick(e){try{
  else if(a=="dd"){const d=document.getElementById(v),was=d.classList.contains("open");closeDD();if(!was)d.classList.add("open")}
  else if(a=="skinDD"){S.skin=SK[+v][0];renderOpts();if(S.baju.length&&$("#hasil .card"))renderHasil()}
  else if(a=="bajuDD"){addBaju({n:WARNA[+v][0],h:WARNA[+v][1]})}
- else if(a=="tone"){S.tone=v||null;renderOpts();if($("#hasil .card"))renderHasil();if(!v)go("s2")}
+ else if(a=="tone"){if(!S.skin)return toast("Pilih warna kulit dulu ya");S.tone=v||null;S.dash=2;renderOpts();if($("#hasil .card"))renderHasil()}
  else if(a=="more"){S.more[v]=!S.more[v];renderHasil()}
- else if(a=="dash"){S.dash=S.dash==+v?null:+v;renderDash()}
+ else if(a=="dash"){S.dash=S.dash==+v?null:+v;renderDash();const e=$("#dpanel");if(e)e.scrollIntoView({block:"nearest"})}
  else if(a=="dgo"){const n=+v;if(n==1)go("s1");else if(n==2)go("s2");else if(S.skin&&S.baju.length){renderHasil();go("s3")}else{toast("Selesaikan langkah 1 dan 2 dulu ya");go(S.skin?"s2":"s1")}}
  else if(a=="screen"){closeM();show(v)}
  else if(a=="back")show(NAV.pop()||"home",true)
@@ -621,7 +614,6 @@ function onClick(e){try{
  else if(a=="gaya"){S.gaya=v;renderOpts();if($("#hasil .card"))renderHasil()}
  else if(a=="rm"){S.baju.splice(+v,1);renderOpts();if($("#hasil .card"))renderHasil()}
  else if(a=="custom"){const t=$("#ci").value.trim();if(!t)return toast("Ketik nama warnanya dulu ya");addBaju(kenali(t));$("#ci").value=""}
- else if(a=="acak")acakKombo();
  else if(a=="hasil"){renderHasil();if(S.skin&&S.baju.length)go("s3");else toast(S.skin?"Pilih minimal 1 warna baju":"Pilih warna kulit dulu ya")}
  else if(a=="account")me()?accModal():authModal("masuk");
  else if(a=="auth")authModal(v,AUTH.next);
@@ -636,17 +628,15 @@ function onClick(e){try{
  else if(a=="fdel"){me().fav.splice(+v,1);persist();renderHeader()}
  else if(a=="dl")download();
  else if(a=="copyg"){const ta=$("#gt");ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}toast(ok?"Teks tersalin":"Teks sudah terpilih, tekan salin di HP/keyboard")}
- else if(a=="bgtest")toggleBG();
  else if(a=="close")closeM();
 }catch(err){toast("Ups, ada kendala kecil: "+err.message)}}
 function init(){
  if(init.done)return;init.done=true;
- try{S.bgPolos=localStorage.getItem("ew_bg")==="polos"}catch(e){}
  document.addEventListener("click",onClick);
  $("#ci").addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();const t=e.target.value.trim();if(t){addBaju(kenali(t));e.target.value=""}}});
  document.querySelectorAll("[data-ic]").forEach(e=>e.insertAdjacentHTML("afterbegin",ic(e.dataset.ic,+e.dataset.sz||18)));
  document.querySelectorAll("[data-ie]").forEach(e=>e.insertAdjacentHTML("beforeend",ic(e.dataset.ie,16)));
- renderOpts();renderHeader();renderGuide();show("home");applyBG();
+ renderOpts();renderHeader();renderGuide();show("home");
 }
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",init);else init();
 </script>
