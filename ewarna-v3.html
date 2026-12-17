@@ -10,13 +10,13 @@
       --bg-card: #ffffff;
       --bg-soft: #faf8f5;
       --text-main: #1f2421;
-      --text-muted: #636b65;
+      --text-muted: #5f6762;
       --accent-maroon: #7b1e26;
       --accent-teal: #156b62;
       --accent-cream: #f8efd0;
-      --border-soft: #e5e0d8;
-      --shadow-card: 0 12px 32px rgba(31, 36, 33, 0.08);
-      --radius-lg: 22px;
+      --border-soft: #e4dfd7;
+      --shadow-card: 0 10px 28px rgba(31, 36, 33, 0.07);
+      --radius-lg: 20px;
       --radius-md: 14px;
       --radius-pill: 999px;
     }
@@ -45,65 +45,61 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
       padding: 20px 14px 44px;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .app-shell {
+    .container {
       width: 100%;
       max-width: 440px;
+      margin: 0 auto;
     }
 
-    .top-bar {
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .brand-left {
+    .brand-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-mark {
+    .brand-badge {
       width: 40px;
       height: 40px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--accent-maroon);
       color: #ffffff;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      font-size: 1rem;
-      flex-shrink: 0;
+      font-size: 0.98rem;
     }
 
-    .brand-title {
+    .brand-name {
       margin: 0;
       font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
     }
 
-    .brand-sub {
+    .brand-tagline {
       margin: 2px 0 0;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .top-actions {
+    .header-btns {
       display: flex;
-      align-items: center;
       gap: 6px;
     }
 
-    .pill-btn {
+    .btn-pill {
       border: 1px solid var(--border-soft);
       background: var(--bg-card);
       color: var(--text-main);
@@ -112,559 +108,482 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .pill-btn.login-active {
+    .btn-pill.active-user {
       border-color: var(--accent-teal);
       color: var(--accent-teal);
     }
 
-    .stepper {
+    .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .step-pill {
+    .nav-tab {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
       padding: 9px 8px;
       border-radius: var(--radius-md);
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      text-align: center;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.2s ease;
+      cursor: pointer;
     }
 
-    .step-pill.active.step-1,
-    .step-pill.active.step-2 {
+    .nav-tab.current {
       background: var(--accent-teal);
       border-color: var(--accent-teal);
       color: #ffffff;
     }
 
-    .step-pill.active.step-3 {
-      background: var(--accent-maroon);
-      border-color: var(--accent-maroon);
-      color: #ffffff;
-    }
-
-    .step-pill.done {
-      border-color: var(--accent-teal);
-      color: var(--text-main);
-    }
-
-    .main-card {
+    .card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 20px 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
     }
 
-    .hero-box {
+    .hidden {
+      display: none !important;
+    }
+
+    .hero-panel {
       background: var(--accent-cream);
       border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
     }
 
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
+    .hero-badge {
+      display: inline-block;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: var(--bg-card);
-      color: var(--text-main);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .hero-title {
+    .hero-panel h2 {
       margin: 0 0 6px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      line-height: 1.25;
+      font-size: 1.15rem;
     }
 
-    .hero-desc {
+    .hero-panel p {
       margin: 0;
-      font-size: 0.86rem;
-      line-height: 1.48;
+      font-size: 0.85rem;
+      line-height: 1.45;
     }
 
-    .symbol-grid {
+    .symbol-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .symbol-tile {
+    .symbol-card {
       background: var(--bg-soft);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 12px 8px;
+      padding: 11px 8px;
       text-align: center;
     }
 
-    .symbol-icon {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 7px;
-      border-radius: 10px;
+    .symbol-glyph {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 6px;
+      border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 700;
     }
 
-    .symbol-label {
+    .symbol-title {
       display: block;
       font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .symbol-sub {
+    .symbol-desc {
       display: block;
       font-size: 0.7rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .primary-cta {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
-      border: none;
-      background: var(--accent-maroon);
-      color: #ffffff;
-      font-size: 0.95rem;
+    .card-title {
+      margin: 0 0 5px;
+      font-size: 1.05rem;
       font-weight: 700;
-      cursor: pointer;
     }
 
-    .secondary-cta {
-      margin-top: 8px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .back-btn {
-      background: transparent;
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      border-radius: var(--radius-pill);
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .step-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-soft);
+    .card-sub {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      border: 1px solid var(--border-soft);
+      line-height: 1.42;
     }
 
-    .section-heading {
-      margin: 0 0 6px;
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-
-    .section-desc {
-      margin: 0 0 16px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .swatch-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
-    .swatch-btn {
+    .option-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 11px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-soft);
       background: var(--bg-soft);
       color: var(--text-main);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .swatch-btn:active {
-      transform: scale(0.98);
-    }
-
-    .swatch-btn.selected {
+    .option-btn.selected {
       border-color: var(--accent-teal);
       background: var(--bg-card);
+      box-shadow: 0 0 0 1px var(--accent-teal);
     }
 
-    .color-dot {
-      width: 24px;
-      height: 24px;
+    .swatch {
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       flex-shrink: 0;
       border: 1px solid rgba(0, 0, 0, 0.16);
     }
 
-    .undertone-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .undertone-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .undertone-btn {
-      width: 100%;
-      padding: 13px 14px;
+    .ut-btn {
+      padding: 9px 10px;
       border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-soft);
+      border: 1px solid var(--border-soft);
       background: var(--bg-soft);
       color: var(--text-main);
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .undertone-btn strong {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 2px;
-    }
-
-    .undertone-btn span {
-      display: block;
       font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .skip-btn {
-      margin-top: 12px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1px dashed var(--border-soft);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .custom-color-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      gap: 8px;
+    .ut-btn.selected {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
     }
 
-    .custom-color-input {
+    .custom-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .text-input {
       flex: 1;
       padding: 10px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
       background: var(--bg-soft);
       color: var(--text-main);
-      font-size: 0.88rem;
-    }
-
-    .apply-btn {
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      border: none;
-      background: var(--accent-teal);
-      color: #ffffff;
       font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .summary-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .summary-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .result-banner {
-      background: var(--accent-cream);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .result-banner h3 {
-      margin: 0 0 6px;
-      font-size: 0.98rem;
-    }
-
-    .result-banner p {
-      margin: 0;
-      font-size: 0.85rem;
-      line-height: 1.45;
-    }
-
-    .rec-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .rec-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-    }
-
-    .rec-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin: 0 0 2px;
-    }
-
-    .rec-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-save {
+    .btn-primary {
+      width: 100%;
       padding: 12px 14px;
       border-radius: var(--radius-md);
       border: none;
       background: var(--accent-maroon);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-reset {
-      padding: 12px 14px;
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
       background: var(--bg-soft);
       color: var(--text-main);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-teal {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent-teal);
+      color: #ffffff;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .toast-msg {
-      margin-top: 10px;
-      font-size: 0.82rem;
+    .result-box {
+      background: var(--accent-cream);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .rec-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+    }
+
+    .rec-name {
+      margin: 0 0 2px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .rec-desc {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent-teal);
-      min-height: 20px;
-    }
-
-    .saved-box {
-      margin-top: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-    }
-
-    .saved-box h4 {
-      margin: 0 0 8px;
-      font-size: 0.88rem;
+      min-height: 18px;
     }
 
     .saved-list {
       margin: 0;
       padding-left: 18px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 380px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .modal-field {
-      margin-bottom: 12px;
-    }
-
-    .modal-field label {
-      display: block;
       font-size: 0.8rem;
-      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .saved-list li {
       margin-bottom: 5px;
     }
 
-    .modal-field input {
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
       width: 100%;
-      padding: 10px 12px;
+      max-width: 370px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 9px 11px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
       background: var(--bg-soft);
       color: var(--text-main);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
-    .modal-actions {
+    .modal-btns {
       display: flex;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="top-bar">
-      <div class="brand-left">
-        <div class="brand-mark">eW</div>
+  <div class="container">
+    <div class="header">
+      <div class="brand-wrap">
+        <div class="brand-badge">eW</div>
         <div>
-          <h1 class="brand-title">eWarna.id</h1>
-          <p id="userGreeting" class="brand-sub">Padu padan warna harian</p>
+          <h1 class="brand-name">eWarna.id</h1>
+          <p id="greetingText" class="brand-tagline">Padu padan warna harian</p>
         </div>
       </div>
-      <div class="top-actions">
-        <button id="loginBtn" class="pill-btn" type="button">Login</button>
-        <button id="themeToggle" class="pill-btn" type="button">Mode Gelap</button>
+      <div class="header-btns">
+        <button id="openLoginTop" class="btn-pill" type="button">Login</button>
+        <button id="toggleThemeBtn" class="btn-pill" type="button">Mode Gelap</button>
       </div>
     </div>
 
-    <div class="stepper">
-      <div id="pill-1" class="step-pill step-1">1. KULIT</div>
-      <div id="pill-2" class="step-pill step-2">2. BAJU</div>
-      <div id="pill-3" class="step-pill step-3">3. HASIL</div>
+    <div class="nav-tabs">
+      <button id="tabSkin" class="nav-tab current" type="button">1. KULIT</button>
+      <button id="tabShirt" class="nav-tab" type="button">2. BAJU</button>
+      <button id="tabResult" class="nav-tab" type="button">3. HASIL</button>
     </div>
 
-    <main id="singleCard" class="main-card"></main>
+    <!-- Beranda & Simbol -->
+    <section id="homeCard" class="card">
+      <div class="hero-panel">
+        <span class="hero-badge">✦ Beranda eWarna.id</span>
+        <h2>Temukan padu padan warna yang pas</h2>
+        <p>Pilih warna kulit, tentukan warna baju yang sudah dimiliki, lalu lihat rekomendasi warna yang serasi.</p>
+      </div>
+      <div class="symbol-row">
+        <div class="symbol-card">
+          <div class="symbol-glyph">◐</div>
+          <span class="symbol-title">1. Kulit</span>
+          <span class="symbol-desc">Warna &amp; tone</span>
+        </div>
+        <div class="symbol-card">
+          <div class="symbol-glyph">◈</div>
+          <span class="symbol-title">2. Baju</span>
+          <span class="symbol-desc">Yang dimiliki</span>
+        </div>
+        <div class="symbol-card">
+          <div class="symbol-glyph">✦</div>
+          <span class="symbol-title">3. Hasil</span>
+          <span class="symbol-desc">Padu padan</span>
+        </div>
+      </div>
+      <button id="startFromHomeBtn" class="btn-primary" type="button">Mulai Cek Warna →</button>
+      <button id="openLoginHomeBtn" class="btn-secondary" type="button">Login / Masuk Akun</button>
+    </section>
 
-    <section id="savedSection" class="saved-box" style="display: none;">
-      <h4>Padu Padan Tersimpan</h4>
-      <ul id="savedList" class="saved-list"></ul>
+    <!-- Langkah 1: Kulit -->
+    <section id="skinCard" class="card">
+      <h2 class="card-title">1. Pilih Warna Kulit</h2>
+      <p class="card-sub">Klik warna kulit yang paling mendekati, lalu pilih tone (opsional).</p>
+      <div id="skinOptions" class="grid-2"></div>
+
+      <div id="undertoneBox" class="undertone-row">
+        <button class="ut-btn" data-ut="warm" type="button">Warm (Hangat)</button>
+        <button class="ut-btn" data-ut="cool" type="button">Cool (Sejuk)</button>
+        <button class="ut-btn" data-ut="neutral" type="button">Neutral (Netral)</button>
+        <button class="ut-btn" data-ut="skip" type="button">Lewati / Skip</button>
+      </div>
+
+      <button id="goToShirtBtn" class="btn-secondary" type="button">Lanjut ke 2. BAJU →</button>
+    </section>
+
+    <!-- Langkah 2: Baju -->
+    <section id="shirtCard" class="card">
+      <h2 class="card-title">2. Pilih Warna Baju</h2>
+      <p class="card-sub">Pilih warna baju yang sudah dimiliki atau ketik warna lain.</p>
+      <div id="shirtOptions" class="grid-2"></div>
+
+      <div class="custom-row">
+        <input id="customShirtInput" class="text-input" type="text" placeholder="Ketik warna baju lain..." />
+        <button id="applyCustomShirtBtn" class="btn-teal" type="button">Pakai</button>
+      </div>
+
+      <button id="goToResultBtn" class="btn-primary" style="margin-top:12px;" type="button">Lihat 3. HASIL →</button>
+    </section>
+
+    <!-- Langkah 3: Hasil -->
+    <section id="resultCard" class="card">
+      <h2 class="card-title">3. Hasil Padu Padan</h2>
+      <div id="summaryBox" class="result-box"></div>
+      <div id="recommendationList"></div>
+
+      <div class="action-grid">
+        <button id="saveComboBtn" class="btn-primary" type="button">Simpan</button>
+        <button id="resetAllBtn" class="btn-secondary" style="margin-top:0;" type="button">Ulangi</button>
+      </div>
+      <div id="saveStatus" class="status-note"></div>
+    </section>
+
+    <!-- Riwayat Tersimpan -->
+    <section id="savedCard" class="card hidden">
+      <h3 class="card-title">Padu Padan Tersimpan</h3>
+      <ul id="savedItems" class="saved-list"></ul>
     </section>
   </div>
 
   <!-- Modal Login -->
-  <div id="loginModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-card">
-      <h3 class="section-heading">Masuk ke eWarna.id</h3>
-      <p class="section-desc">Simpan nama panggilan atau akun singkat agar padu padan lebih personal.</p>
+  <div id="loginModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <h3 class="card-title">Masuk ke eWarna.id</h3>
+      <p class="card-sub">Masukkan nama panggilan agar tersimpan di riwayat padu padan.</p>
       <form id="loginForm">
-        <div class="modal-field">
-          <label for="loginName">Nama / Panggilan</label>
-          <input id="loginName" type="text" placeholder="Contoh: Raka" required />
+        <div class="field-group">
+          <label for="inputUserName">Nama Panggilan</label>
+          <input id="inputUserName" type="text" placeholder="Contoh: Raka" required />
         </div>
-        <div class="modal-field">
-          <label for="loginContact">Email atau No. HP (opsional)</label>
-          <input id="loginContact" type="text" placeholder="opsional" />
-        </div>
-        <div class="modal-actions">
-          <button type="submit" class="apply-btn" style="flex:1;">Masuk</button>
-          <button type="button" id="logoutBtn" class="pill-btn" style="display:none;">Keluar</button>
-          <button type="button" id="closeLoginBtn" class="pill-btn">Tutup</button>
+        <div class="modal-btns">
+          <button type="submit" class="btn-teal" style="flex:1;">Masuk</button>
+          <button id="logoutUserBtn" type="button" class="btn-pill hidden">Keluar</button>
+          <button id="closeModalBtn" type="button" class="btn-pill">Tutup</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const SKIN_COLORS = [
-      { id: "fair", name: "Cerah", hex: "#F6DFC8" },
-      { id: "light", name: "Terang / Kuning Langsat", hex: "#ECC9A3" },
-      { id: "medium", name: "Sawo Matang", hex: "#C9966B" },
-      { id: "tan", name: "Kecokelatan", hex: "#A36D43" },
-      { id: "deep", name: "Gelap", hex: "#634029" },
-      { id: "olive", name: "Zaitun", hex: "#B89B6A" }
+    const SKIN_LIST = [
+      { id: "cerah", name: "Cerah", hex: "#F6DFC8" },
+      { id: "terang", name: "Terang / Kuning Langsat", hex: "#ECC9A3" },
+      { id: "sawo", name: "Sawo Matang", hex: "#C9966B" },
+      { id: "kecokelatan", name: "Kecokelatan", hex: "#A36D43" },
+      { id: "gelap", name: "Gelap", hex: "#634029" },
+      { id: "zaitun", name: "Zaitun", hex: "#B89B6A" }
     ];
 
-    const UNDERTONES = [
-      { id: "warm", label: "Warm (Hangat)", desc: "Cenderung keemasan, kuning, atau persik" },
-      { id: "cool", label: "Cool (Sejuk)", desc: "Cenderung kemerahan, merah muda, atau kebiruan" },
-      { id: "neutral", label: "Neutral (Netral)", desc: "Seimbang antara hangat dan sejuk" }
-    ];
-
-    const SHIRT_COLORS = [
+    const SHIRT_LIST = [
       { name: "Putih", hex: "#F8F9FA" },
       { name: "Hitam", hex: "#1E2022" },
       { name: "Navy", hex: "#1D3557" },
@@ -675,422 +594,260 @@
       { name: "Cokelat Espresso", hex: "#4E342E" }
     ];
 
-    const PALETTE_POOL = {
+    const SUGGESTIONS = {
       warm: [
-        { name: "Olive Moss", hex: "#6B705C", note: "Menonjolkan kehangatan kulit secara lembut" },
-        { name: "Warm Terracotta", hex: "#C86D51", note: "Hidup dan natural untuk tampilan kasual" },
-        { name: "Soft Ivory", hex: "#F5EFE6", note: "Bersih dan terang tanpa terlihat kaku" }
+        { name: "Olive Moss", hex: "#6B705C", desc: "Hangat dan alami untuk look santai" },
+        { name: "Warm Terracotta", hex: "#C86D51", desc: "Memberi kesan hidup yang seimbang" },
+        { name: "Soft Ivory", hex: "#F5EFE6", desc: "Bersih dan lembut untuk keseharian" }
       ],
       cool: [
-        { name: "Slate Blue", hex: "#4A6B82", note: "Menyeimbangkan tone sejuk agar tampak segar" },
-        { name: "Berry Plum", hex: "#7A3E58", note: "Memberi kedalaman warna yang elegan" },
-        { name: "Crisp White", hex: "#FFFFFF", note: "Memberi kontras bersih pada keseluruhan look" }
+        { name: "Slate Blue", hex: "#4A6B82", desc: "Menjaga kesan segar dan rapi" },
+        { name: "Berry Plum", hex: "#7A3E58", desc: "Memberi kedalaman warna yang elegan" },
+        { name: "Crisp White", hex: "#FFFFFF", desc: "Kontras terang yang mudah dipadukan" }
       ],
       neutral: [
-        { name: "Dusty Rose", hex: "#B97A82", note: "Lembut dan mudah dipadukan untuk berbagai suasana" },
-        { name: "Charcoal", hex: "#363B3E", note: "Alternatif netral yang rapi selain hitam pekat" },
-        { name: "Sand Beige", hex: "#D8C3A5", note: "Hangat, tenang, dan mudah dikombinasikan" }
+        { name: "Dusty Rose", hex: "#B97A82", desc: "Lembut dan fleksibel untuk berbagai acara" },
+        { name: "Charcoal", hex: "#363B3E", desc: "Netral tegas yang nyaman dipandang" },
+        { name: "Sand Beige", hex: "#D8C3A5", desc: "Tenang dan serasi dengan banyak warna" }
       ],
-      none: [
-        { name: "Soft Sage", hex: "#7E9A8A", note: "Aman dan menenangkan untuk pemakaian harian" },
-        { name: "Midnight Navy", hex: "#23364D", note: "Klasik dan mudah dipadukan dengan banyak warna" },
-        { name: "Warm Oat", hex: "#E2D4C0", note: "Netral lembut yang nyaman dilihat" }
+      skip: [
+        { name: "Soft Sage", hex: "#7E9A8A", desc: "Pilihan aman dan menenangkan" },
+        { name: "Midnight Navy", hex: "#23364D", desc: "Klasik dan mudah dipasangkan" },
+        { name: "Warm Oat", hex: "#E2D4C0", desc: "Netral lembut untuk pemakaian harian" }
       ]
     };
 
-    const state = {
-      stage: "home", // "home" | "skin-color" | "undertone" | "shirt" | "result"
+    const appState = {
       user: null,
-      skin: null,
-      undertone: null,
-      shirt: null,
+      skin: SKIN_LIST[0],
+      undertone: "skip",
+      shirt: SHIRT_LIST[0],
       saved: []
     };
 
-    const singleCard = document.getElementById("singleCard");
-    const themeToggle = document.getElementById("themeToggle");
-    const loginBtn = document.getElementById("loginBtn");
-    const userGreeting = document.getElementById("userGreeting");
-    const savedSection = document.getElementById("savedSection");
-    const savedList = document.getElementById("savedList");
+    const skinOptionsEl = document.getElementById("skinOptions");
+    const shirtOptionsEl = document.getElementById("shirtOptions");
+    const summaryBoxEl = document.getElementById("summaryBox");
+    const recommendationListEl = document.getElementById("recommendationList");
+    const saveStatusEl = document.getElementById("saveStatus");
+    const savedCardEl = document.getElementById("savedCard");
+    const savedItemsEl = document.getElementById("savedItems");
+
+    const tabSkin = document.getElementById("tabSkin");
+    const tabShirt = document.getElementById("tabShirt");
+    const tabResult = document.getElementById("tabResult");
+
+    const skinCard = document.getElementById("skinCard");
+    const shirtCard = document.getElementById("shirtCard");
+    const resultCard = document.getElementById("resultCard");
 
     const loginModal = document.getElementById("loginModal");
     const loginForm = document.getElementById("loginForm");
-    const loginName = document.getElementById("loginName");
-    const loginContact = document.getElementById("loginContact");
-    const closeLoginBtn = document.getElementById("closeLoginBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
+    const inputUserName = document.getElementById("inputUserName");
+    const logoutUserBtn = document.getElementById("logoutUserBtn");
+    const openLoginTop = document.getElementById("openLoginTop");
+    const openLoginHomeBtn = document.getElementById("openLoginHomeBtn");
+    const greetingText = document.getElementById("greetingText");
 
-    function updateUserUI() {
-      if (state.user) {
-        loginBtn.textContent = state.user.name;
-        loginBtn.classList.add("login-active");
-        userGreeting.textContent = `Halo, ${state.user.name} · Satu kotak otomatis`;
-        logoutBtn.style.display = "inline-block";
-      } else {
-        loginBtn.textContent = "Login";
-        loginBtn.classList.remove("login-active");
-        userGreeting.textContent = "Padu padan warna harian";
-        logoutBtn.style.display = "none";
-      }
+    function setActiveTab(activeTab) {
+      [tabSkin, tabShirt, tabResult].forEach((t) => t.classList.remove("current"));
+      activeTab.classList.add("current");
     }
 
-    function openLoginModal() {
-      loginName.value = state.user?.name || "";
-      loginContact.value = state.user?.contact || "";
-      loginModal.classList.add("open");
-      loginModal.setAttribute("aria-hidden", "false");
-    }
-
-    function closeLoginModal() {
-      loginModal.classList.remove("open");
-      loginModal.setAttribute("aria-hidden", "true");
-    }
-
-    loginBtn.addEventListener("click", openLoginModal);
-    closeLoginBtn.addEventListener("click", closeLoginModal);
-    loginModal.addEventListener("click", (e) => {
-      if (e.target === loginModal) closeLoginModal();
-    });
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameVal = loginName.value.trim();
-      if (!nameVal) return;
-      state.user = {
-        name: nameVal,
-        contact: loginContact.value.trim()
-      };
-      updateUserUI();
-      closeLoginModal();
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      state.user = null;
-      updateUserUI();
-      closeLoginModal();
-    });
-
-    function updateStepper() {
-      const p1 = document.getElementById("pill-1");
-      const p2 = document.getElementById("pill-2");
-      const p3 = document.getElementById("pill-3");
-
-      [p1, p2, p3].forEach((el) => el.classList.remove("active", "done"));
-
-      if (state.stage === "skin-color" || state.stage === "undertone") {
-        p1.classList.add("active");
-      } else if (state.stage === "shirt") {
-        p1.classList.add("done");
-        p2.classList.add("active");
-      } else if (state.stage === "result") {
-        p1.classList.add("done");
-        p2.classList.add("done");
-        p3.classList.add("active");
-      }
-    }
-
-    function selectSkin(skinObj) {
-      state.skin = skinObj;
-      state.stage = "undertone";
-      render();
-    }
-
-    function selectUndertone(undertoneObj) {
-      state.undertone = undertoneObj;
-      state.stage = "shirt";
-      render();
-    }
-
-    function skipUndertone() {
-      state.undertone = { id: "none", label: "Tidak dipilih", desc: "Dilewati" };
-      state.stage = "shirt";
-      render();
-    }
-
-    function selectShirt(shirtObj) {
-      state.shirt = shirtObj;
-      state.stage = "result";
-      render();
-    }
-
-    function getRecommendations() {
-      const key = state.undertone && PALETTE_POOL[state.undertone.id] ? state.undertone.id : "none";
-      const base = PALETTE_POOL[key];
-      const shirtNameLower = (state.shirt?.name || "").toLowerCase();
-
-      return base.map((item) => {
-        if (item.name.toLowerCase() === shirtNameLower) {
-          return {
-            name: "Warm Taupe",
-            hex: "#9C8978",
-            note: "Dipilih sebagai alternatif agar tidak sama persis dengan warna baju"
-          };
-        }
-        return item;
+    function renderSkinButtons() {
+      skinOptionsEl.innerHTML = "";
+      SKIN_LIST.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (appState.skin.id === item.id ? " selected" : "");
+        btn.innerHTML = `<span class="swatch" style="background:${item.hex};"></span><span>${item.name}</span>`;
+        btn.addEventListener("click", () => {
+          appState.skin = item;
+          renderSkinButtons();
+          renderResult();
+        });
+        skinOptionsEl.appendChild(btn);
       });
     }
 
-    function saveResult() {
-      const recs = getRecommendations().map((r) => r.name).join(", ");
-      const ownerPrefix = state.user ? `[${state.user.name}] ` : "";
-      const entry = `${ownerPrefix}${state.skin.name} (${state.undertone.label}) + Baju ${state.shirt.name} → Saran: ${recs}`;
-      state.saved.unshift(entry);
-      renderSaved();
+    function renderUndertoneButtons() {
+      document.querySelectorAll(".ut-btn").forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.ut === appState.undertone);
+      });
+    }
 
-      const toast = document.getElementById("toastMsg");
-      if (toast) {
-        toast.textContent = "Tersimpan ke daftar padu padan.";
+    function renderShirtButtons() {
+      shirtOptionsEl.innerHTML = "";
+      SHIRT_LIST.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (appState.shirt.name === item.name ? " selected" : "");
+        btn.innerHTML = `<span class="swatch" style="background:${item.hex};"></span><span>${item.name}</span>`;
+        btn.addEventListener("click", () => {
+          appState.shirt = item;
+          renderShirtButtons();
+          renderResult();
+        });
+        shirtOptionsEl.appendChild(btn);
+      });
+    }
+
+    function renderResult() {
+      const utLabel = {
+        warm: "Warm (Hangat)",
+        cool: "Cool (Sejuk)",
+        neutral: "Neutral (Netral)",
+        skip: "Lewati / Tanpa Tone"
+      }[appState.undertone] || "Lewati / Tanpa Tone";
+
+      summaryBoxEl.innerHTML = `
+        <strong>Kulit:</strong> ${appState.skin.name} (${utLabel})<br />
+        <strong>Baju:</strong> ${appState.shirt.name}
+      `;
+
+      const list = SUGGESTIONS[appState.undertone] || SUGGESTIONS.skip;
+      recommendationListEl.innerHTML = "";
+      list.forEach((rec) => {
+        const row = document.createElement("div");
+        row.className = "rec-card";
+        row.innerHTML = `
+          <span class="swatch" style="background:${rec.hex};"></span>
+          <div>
+            <p class="rec-name">${rec.name}</p>
+            <p class="rec-desc">${rec.desc}</p>
+          </div>
+        `;
+        recommendationListEl.appendChild(row);
+      });
+    }
+
+    function updateUserDisplay() {
+      if (appState.user) {
+        openLoginTop.textContent = appState.user;
+        openLoginTop.classList.add("active-user");
+        openLoginHomeBtn.textContent = `Akun: ${appState.user} (Ganti / Keluar)`;
+        greetingText.textContent = `Halo, ${appState.user}`;
+        logoutUserBtn.classList.remove("hidden");
+      } else {
+        openLoginTop.textContent = "Login";
+        openLoginTop.classList.remove("active-user");
+        openLoginHomeBtn.textContent = "Login / Masuk Akun";
+        greetingText.textContent = "Padu padan warna harian";
+        logoutUserBtn.classList.add("hidden");
       }
     }
 
-    function renderSaved() {
-      if (state.saved.length === 0) {
-        savedSection.style.display = "none";
-        return;
-      }
-      savedSection.style.display = "block";
-      savedList.innerHTML = state.saved
-        .slice(0, 5)
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join("");
+    function openModal() {
+      inputUserName.value = appState.user || "";
+      loginModal.classList.remove("hidden");
     }
 
-    function resetToHome() {
-      state.stage = "home";
-      state.skin = null;
-      state.undertone = null;
-      state.shirt = null;
-      render();
+    function closeModal() {
+      loginModal.classList.add("hidden");
     }
 
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    // Event listeners tombol utama
+    openLoginTop.addEventListener("click", openModal);
+    openLoginHomeBtn.addEventListener("click", openModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
 
-    function render() {
-      updateStepper();
-
-      if (state.stage === "home") {
-        singleCard.innerHTML = `
-          <div class="hero-box">
-            <span class="hero-tag">✦ Beranda eWarna.id</span>
-            <h2 class="hero-title">Cek warna yang pas tanpa ribet scroll</h2>
-            <p class="hero-desc">Satu kotak utama yang isinya berganti otomatis dari kulit, warna baju yang dimiliki, hingga saran padu padan.</p>
-          </div>
-          <div class="symbol-grid">
-            <div class="symbol-tile">
-              <div class="symbol-icon">◐</div>
-              <span class="symbol-label">1. Kulit</span>
-              <span class="symbol-sub">Warna &amp; tone</span>
-            </div>
-            <div class="symbol-tile">
-              <div class="symbol-icon">◈</div>
-              <span class="symbol-label">2. Baju</span>
-              <span class="symbol-sub">Yang dimiliki</span>
-            </div>
-            <div class="symbol-tile">
-              <div class="symbol-icon">✦</div>
-              <span class="symbol-label">3. Hasil</span>
-              <span class="symbol-sub">Padu padan</span>
-            </div>
-          </div>
-          <button type="button" id="startBtn" class="primary-cta">Mulai Cek Warna →</button>
-          <button type="button" id="homeLoginBtn" class="secondary-cta">${state.user ? `Akun: ${escapeHtml(state.user.name)} (Ganti / Keluar)` : "Login / Masuk Akun"}</button>
-        `;
-
-        document.getElementById("startBtn").addEventListener("click", () => {
-          state.stage = "skin-color";
-          render();
-        });
-        document.getElementById("homeLoginBtn").addEventListener("click", openLoginModal);
-        return;
-      }
-
-      if (state.stage === "skin-color") {
-        singleCard.innerHTML = `
-          <div class="card-header">
-            <button type="button" id="backToHome" class="back-btn">← Beranda</button>
-            <span class="step-badge">◐ 1. KULIT</span>
-          </div>
-          <h2 class="section-heading">Pilih warna kulit</h2>
-          <p class="section-desc">Ketuk salah satu warna; kotak ini akan langsung berganti ke pilihan undertone.</p>
-          <div class="swatch-grid">
-            ${SKIN_COLORS.map((s) => `
-              <button type="button" class="swatch-btn ${state.skin?.id === s.id ? "selected" : ""}" data-skin-id="${s.id}">
-                <span class="color-dot" style="background:${s.hex};"></span>
-                <span>${s.name}</span>
-              </button>
-            `).join("")}
-          </div>
-        `;
-
-        document.getElementById("backToHome").addEventListener("click", resetToHome);
-        singleCard.querySelectorAll("[data-skin-id]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const chosen = SKIN_COLORS.find((item) => item.id === btn.dataset.skinId);
-            if (chosen) selectSkin(chosen);
-          });
-        });
-        return;
-      }
-
-      if (state.stage === "undertone") {
-        singleCard.innerHTML = `
-          <div class="card-header">
-            <button type="button" id="backToSkin" class="back-btn">← Warna Kulit</button>
-            <span class="step-badge">◐ Undertone</span>
-          </div>
-          <h2 class="section-heading">Pilih undertone (opsional)</h2>
-          <p class="section-desc">Warna kulit terpilih: <strong>${escapeHtml(state.skin.name)}</strong>. Ketuk salah satu atau lewati untuk langsung ke 2. BAJU.</p>
-          <div class="undertone-list">
-            ${UNDERTONES.map((u) => `
-              <button type="button" class="undertone-btn" data-ut-id="${u.id}">
-                <strong>${u.label}</strong>
-                <span>${u.desc}</span>
-              </button>
-            `).join("")}
-          </div>
-          <button type="button" id="skipUtBtn" class="skip-btn">Lewati / Skip → Lanjut ke 2. BAJU</button>
-        `;
-
-        document.getElementById("backToSkin").addEventListener("click", () => {
-          state.stage = "skin-color";
-          render();
-        });
-
-        singleCard.querySelectorAll("[data-ut-id]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const chosen = UNDERTONES.find((item) => item.id === btn.dataset.utId);
-            if (chosen) selectUndertone(chosen);
-          });
-        });
-
-        document.getElementById("skipUtBtn").addEventListener("click", skipUndertone);
-        return;
-      }
-
-      if (state.stage === "shirt") {
-        singleCard.innerHTML = `
-          <div class="card-header">
-            <button type="button" id="backToUt" class="back-btn">← Kembali</button>
-            <span class="step-badge">◈ 2. BAJU</span>
-          </div>
-          <h2 class="section-heading">Pilih warna baju yang sudah dimiliki</h2>
-          <p class="section-desc">Begitu warna baju dipilih, kotak otomatis berganti ke 3. HASIL.</p>
-          <div class="swatch-grid">
-            ${SHIRT_COLORS.map((c) => `
-              <button type="button" class="swatch-btn" data-shirt-name="${escapeHtml(c.name)}" data-shirt-hex="${c.hex}">
-                <span class="color-dot" style="background:${c.hex};"></span>
-                <span>${escapeHtml(c.name)}</span>
-              </button>
-            `).join("")}
-          </div>
-          <div class="custom-color-box">
-            <input id="customShirtInput" class="custom-color-input" type="text" placeholder="Atau ketik warna baju lain..." />
-            <button id="applyCustomShirt" class="apply-btn" type="button">Lanjut</button>
-          </div>
-        `;
-
-        document.getElementById("backToUt").addEventListener("click", () => {
-          state.stage = "undertone";
-          render();
-        });
-
-        singleCard.querySelectorAll("[data-shirt-name]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            selectShirt({
-              name: btn.dataset.shirtName,
-              hex: btn.dataset.shirtHex
-            });
-          });
-        });
-
-        const inputEl = document.getElementById("customShirtInput");
-        const applyBtn = document.getElementById("applyCustomShirt");
-
-        function submitCustomShirt() {
-          const val = inputEl.value.trim();
-          if (!val) {
-            inputEl.focus();
-            return;
-          }
-          selectShirt({ name: val, hex: "#8D99AE" });
-        }
-
-        applyBtn.addEventListener("click", submitCustomShirt);
-        inputEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            submitCustomShirt();
-          }
-        });
-        return;
-      }
-
-      if (state.stage === "result") {
-        const recs = getRecommendations();
-        singleCard.innerHTML = `
-          <div class="card-header">
-            <button type="button" id="backToShirt" class="back-btn">← Ubah Baju</button>
-            <span class="step-badge">✦ 3. HASIL</span>
-          </div>
-          <div class="summary-strip">
-            <span class="summary-chip">
-              <span class="color-dot" style="width:14px;height:14px;background:${state.skin.hex};"></span>
-              ${escapeHtml(state.skin.name)}
-            </span>
-            <span class="summary-chip">
-              ${escapeHtml(state.undertone.label)}
-            </span>
-            <span class="summary-chip">
-              <span class="color-dot" style="width:14px;height:14px;background:${state.shirt.hex};"></span>
-              ${escapeHtml(state.shirt.name)}
-            </span>
-          </div>
-          <div class="result-banner">
-            <h3>Rekomendasi Padu Padan</h3>
-            <p>Cocok dipadukan dengan baju <strong>${escapeHtml(state.shirt.name)}</strong> untuk warna kulit <strong>${escapeHtml(state.skin.name)}</strong>.</p>
-          </div>
-          <div class="rec-list">
-            ${recs.map((r) => `
-              <div class="rec-item">
-                <span class="color-dot" style="background:${r.hex};"></span>
-                <div>
-                  <p class="rec-title">${escapeHtml(r.name)}</p>
-                  <p class="rec-note">${escapeHtml(r.note)}</p>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-          <div class="action-row">
-            <button type="button" id="saveBtn" class="btn-save">Simpan</button>
-            <button type="button" id="resetBtn" class="btn-reset">Ulangi</button>
-          </div>
-          <div id="toastMsg" class="toast-msg"></div>
-        `;
-
-        document.getElementById("backToShirt").addEventListener("click", () => {
-          state.stage = "shirt";
-          render();
-        });
-        document.getElementById("saveBtn").addEventListener("click", saveResult);
-        document.getElementById("resetBtn").addEventListener("click", resetToHome);
-      }
-    }
-
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      const isDark = document.body.classList.contains("dark-mode");
-      themeToggle.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = inputUserName.value.trim();
+      if (!val) return;
+      appState.user = val;
+      updateUserDisplay();
+      closeModal();
     });
 
-    updateUserUI();
-    render();
+    logoutUserBtn.addEventListener("click", () => {
+      appState.user = null;
+      updateUserDisplay();
+      closeModal();
+    });
+
+    document.getElementById("toggleThemeBtn").addEventListener("click", (e) => {
+      document.body.classList.toggle("dark-mode");
+      const dark = document.body.classList.contains("dark-mode");
+      e.currentTarget.textContent = dark ? "Mode Terang" : "Mode Gelap";
+    });
+
+    document.getElementById("startFromHomeBtn").addEventListener("click", () => {
+      setActiveTab(tabSkin);
+      skinCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    tabSkin.addEventListener("click", () => {
+      setActiveTab(tabSkin);
+      skinCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    tabShirt.addEventListener("click", () => {
+      setActiveTab(tabShirt);
+      shirtCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    tabResult.addEventListener("click", () => {
+      renderResult();
+      setActiveTab(tabResult);
+      resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.querySelectorAll(".ut-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.undertone = btn.dataset.ut;
+        renderUndertoneButtons();
+        renderResult();
+      });
+    });
+
+    document.getElementById("goToShirtBtn").addEventListener("click", () => {
+      setActiveTab(tabShirt);
+      shirtCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("applyCustomShirtBtn").addEventListener("click", () => {
+      const typed = document.getElementById("customShirtInput").value.trim();
+      if (!typed) return;
+      appState.shirt = { name: typed, hex: "#8D99AE" };
+      renderShirtButtons();
+      renderResult();
+    });
+
+    document.getElementById("goToResultBtn").addEventListener("click", () => {
+      renderResult();
+      setActiveTab(tabResult);
+      resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("saveComboBtn").addEventListener("click", () => {
+      const recs = (SUGGESTIONS[appState.undertone] || SUGGESTIONS.skip).map((r) => r.name).join(", ");
+      const prefix = appState.user ? `[${appState.user}] ` : "";
+      appState.saved.unshift(`${prefix}${appState.skin.name} + Baju ${appState.shirt.name} → ${recs}`);
+
+      savedCardEl.classList.remove("hidden");
+      savedItemsEl.innerHTML = appState.saved.slice(0, 5).map((txt) => `<li>${txt}</li>`).join("");
+      saveStatusEl.textContent = "Padu padan berhasil disimpan.";
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      appState.skin = SKIN_LIST[0];
+      appState.undertone = "skip";
+      appState.shirt = SHIRT_LIST[0];
+      saveStatusEl.textContent = "";
+      renderSkinButtons();
+      renderUndertoneButtons();
+      renderShirtButtons();
+      renderResult();
+      setActiveTab(tabSkin);
+    });
+
+    // Inisialisasi awal
+    updateUserDisplay();
+    renderSkinButtons();
+    renderUndertoneButtons();
+    renderShirtButtons();
+    renderResult();
   </script>
 </body>
 </html>
